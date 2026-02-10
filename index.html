@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portfólio — Martinho Cavalcante</title>
+  <style>
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#7c3aed;
+  --muted:#94a3b8;
+  --text:#e6eef8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,Segoe UI,Roboto,Arial;line-height:1.4;background:linear-gradient(180deg,#071029 0%, #0f1724 100%);color:var(--text);-webkit-font-smoothing:antialiased}
+.hero{padding:40px 20px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.profile{max-width:1000px;margin:0 auto;display:flex;gap:20px;align-items:center}
+.avatar{width:110px;height:110px;border-radius:14px;object-fit:cover;border:3px solid rgba(255,255,255,0.06);box-shadow:0 6px 30px rgba(0,0,0,0.6);transform:translateY(-6px);animation:float 4s ease-in-out infinite}
+@keyframes float{0%{transform:translateY(-6px)}50%{transform:translateY(6px)}100%{transform:translateY(-6px)}}
+.hero h1{font-size:28px;margin-bottom:6px}
+.subtitle{color:var(--muted)}
+.container{max-width:1000px;margin:36px auto;padding:0 20px}
+.container{opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease}
+.container.loaded{opacity:1;transform:none}
+.about{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:20px;border-radius:12px;margin-bottom:20px}
+.skills{margin-bottom:20px}
+.skills h2{margin-bottom:12px}
+.skill-grid{display:flex;gap:16px;flex-wrap:wrap}
+.skill-card{flex:1 1 200px;background:linear-gradient(180deg,rgba(255,255,255,0.015),rgba(255,255,255,0.01));padding:18px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);backdrop-filter:blur(4px);transition:transform .4s cubic-bezier(.2,.9,.2,1),box-shadow .3s;cursor:default;opacity:0;transform:translateY(12px)}
+.skill-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+.skill-card .skill-icon{font-weight:700;background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:8px;display:inline-block;margin-bottom:10px}
+.skill-card.html{border-left:4px solid #e34f26}
+.skill-card.css{border-left:4px solid #2965f1}
+.skill-card.js{border-left:4px solid #f0db4f;color:var(--text)}
+.skill-card.show{opacity:1;transform:none;animation:pop .5s ease forwards}
+@keyframes pop{0%{transform:translateY(12px) scale(.98);opacity:0}100%{transform:none;opacity:1}}
+.backend{background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);padding:18px;border-radius:10px}
+.backend-control{display:flex;align-items:center;gap:12px;margin-top:12px}
+button{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(124,58,237,0.15);transition:transform .15s}
+button:active{transform:translateY(1px)}
+.loader{display:flex;align-items:center;gap:12px}
+.hidden{display:none}
+.spinner{width:42px;height:42px;border-radius:50%;border:4px solid rgba(255,255,255,0.06);border-top-color:var(--accent);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-text{color:var(--muted)}
+.footer{margin-top:28px;color:var(--muted);text-align:center}
+
+/* projects */
+.projects{margin-top:20px}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
+.project-card{background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;opacity:0;transform:translateY(12px)}
+.project-thumb{height:120px;background-size:cover;background-position:center}
+.project-1{background-image:linear-gradient(to bottom, rgba(0,0,0,0.18), rgba(0,0,0,0.28)), url('https://autismo-empatia.vercel.app/capaautismo.jpg');background-size:cover;background-position:center}
+.project-2{background-image:linear-gradient(to bottom, rgba(0,0,0,0.18), rgba(0,0,0,0.28)), url('https://redbullsiteracingtestexi.vercel.app/F1-verstappen-italia-2023-TL1-sexta.jpg');background-size:cover;background-position:center}
+.project-body{padding:14px;display:flex;flex-direction:column;gap:8px}
+.project-meta{color:var(--muted);font-size:13px}
+.project-link{margin-top:auto;background:transparent;color:var(--accent);text-decoration:none;font-weight:700}
+.project-card.show{opacity:1;transform:none;animation:pop .45s ease forwards}
+
+/* footer highlight */
+.footer .highlight{color:var(--accent);font-weight:800;padding:4px 8px;border-radius:6px;background:linear-gradient(90deg,rgba(124,58,237,0.12),rgba(59,130,246,0.06));box-shadow:0 6px 18px rgba(124,58,237,0.06)}
+
+/* skills (barras) */
+.skills-intro{color:var(--muted);margin-bottom:10px}
+.skills-list{display:flex;flex-direction:column;gap:12px}
+.skill{background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);}
+.skill-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600}
+.skill-percent{color:var(--muted);font-size:13px}
+.skill-bar{background:rgba(255,255,255,0.03);height:10px;border-radius:999px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--accent),#3b82f6);width:0%;transition:width 900ms cubic-bezier(.2,.9,.3,1);background-size:200% 100%;animation:moveGradient 3s linear infinite}
+.skill-fill::after{content:'';display:block;height:100%;width:100%;opacity:0.03}
+@keyframes moveGradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.skill + .skill{margin-top:6px}
+
+/* social buttons */
+.social{display:flex;gap:10px;margin-top:10px}
+.social-btn{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);color:var(--text);text-decoration:none;border:1px solid rgba(255,255,255,0.04);transition:transform .18s,box-shadow .18s,background .18s}
+.social-btn svg{width:18px;height:18px;flex:0 0 18px;fill:currentColor;opacity:0.95}
+.social-btn .label{font-weight:700}
+.social-btn.whatsapp{color:#25D366}
+.social-btn.insta{color:#E1306C}
+.social .contact-link svg{width:16px;height:16px;margin-right:8px;vertical-align:middle}
+.social-btn:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,0.45);background:linear-gradient(90deg,rgba(124,58,237,0.12),rgba(59,130,246,0.06))}
+.contact-link{display:inline-flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* project hover */
+.project-card{transition:transform .28s cubic-bezier(.2,.9,.2,1),box-shadow .28s;cursor:pointer}
+.project-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+.project-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.22));opacity:0;transition:opacity .28s}
+.project-card{position:relative}
+.project-card:hover .project-thumb::after{opacity:1}
+
+/* footer highlight uppercase */
+.footer .highlight{text-transform:uppercase}
+
+/* small responsive tweaks */
+@media(max-width:700px){.profile{flex-direction:row;gap:12px}.skill-grid{flex-direction:column}.avatar{width:88px;height:88px}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="profile">
+      <img src="../img/630160905_18340701169232470_6300466831774729075_n.jpg" alt="Foto de Martinho" class="avatar">
+      <div>
+        <h1>Martinho Cavalcante</h1>
+        <p class="subtitle">Tenho 18 anos. Faço projetos voltados para Front-end e estou aprendendo Back-end.</p>
+        <p class="bio">Sou apaixonado por interfaces acessíveis e performance. Trabalho com prototipação, layouts responsivos e animações com CSS. Atualmente estudo estruturas de servidor, APIs REST e integração com bancos de dados. Gosto de colaborar em projetos open-source e aprender novas ferramentas.</p>
+        <p class="contact">Contato:
+          <a class="contact-link" href="https://wa.me/5584996276761" target="_blank" rel="noopener noreferrer" aria-label="Enviar WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.52 3.48A11.9 11.9 0 0012 .5 11.9 11.9 0 003.48 3.48 11.9 11.9 0 00.5 12c0 2.1.55 4.12 1.6 5.92L0 24l6.36-2.04A11.9 11.9 0 0012 23.5c3.2 0 6.18-1.25 8.52-3.52A11.9 11.9 0 0023.5 12c0-3.2-1.25-6.18-3.52-8.52zM12 21.5c-1.7 0-3.36-.44-4.8-1.28l-.34-.2-3.78 1.21 1.21-3.7-.22-.37A9.5 9.5 0 012.5 12 9.5 9.5 0 0112 2.5 9.5 9.5 0 0121.5 12 9.5 9.5 0 0112 21.5z"/></svg>
+            <span class="sr">WhatsApp</span>
+          </a>
+        </p>
+        <div class="social">
+          <a class="social-btn whatsapp" href="https://wa.me/5584996276761" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.672.149-.198.297-.768.966-.942 1.163-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.298-.495.099-.198.05-.372-.025-.521-.074-.148-.672-1.611-.92-2.206-.242-.579-.487-.5-.672-.51l-.572-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487  .709.306 1.26.489 1.693.626.712.226 1.36.194 1.872.118.571-.085 1.758-.718 2.006-1.41.248-.692.248-1.286.173-1.41-.074-.123-.272-.198-.57-.347z"/></svg>
+            <span class="label">WhatsApp</span>
+          </a>
+          <a class="social-btn insta" href="https://instagram.com/martinho_cavalcante_" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.2A3.2 3.2 0 1015.2 11 3.2 3.2 0 0012 8.2zm4.8-.9a1 1 0 11-1 1 1 1 0 011-1z"/></svg>
+            <span class="label">@martinho_cavalcante_</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="about">
+      <h2>Sobre mim</h2>
+      <p>Olá! Sou Martinho, desenvolvedor front-end em crescimento. Gosto de criar interfaces limpas e interativas usando HTML, CSS e JavaScript. Também venho estudando e experimentando conceitos de back-end.</p>
+    </section>
+
+    <section class="skills">
+      <h2>Minhas habilidades</h2>
+      <p class="skills-intro">Resumo das minhas principais competências técnicas e níveis estimados.</p>
+      <div class="skills-list">
+        <div class="skill">
+          <div class="skill-header"><span>HTML</span><span class="skill-percent" data-percent="95">95%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-target="95"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-header"><span>CSS</span><span class="skill-percent" data-percent="90">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-target="90"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-header"><span>JavaScript</span><span class="skill-percent" data-percent="85">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-target="85"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects">
+      <h2>Projetos</h2>
+      <p>Abaixo estão alguns projetos que desenvolvi. Clique em "Ver" para abrir cada site em nova aba.</p>
+      <div class="project-grid">
+        <a class="project-card" href="https://autismo-empatia.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Autismo Empatia">
+          <div class="project-thumb project-1"> </div>
+          <div class="project-body">
+            <h3>Autismo Empatia</h3>
+            <div class="project-meta">HTML • CSS • JS</div>
+          </div>
+        </a>
+
+        <a class="project-card" href="https://redbullsiteracingtestexi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Redbull Site Racing">
+          <div class="project-thumb project-2"> </div>
+          <div class="project-body">
+            <h3>Redbull Site Racing Test</h3>
+            <div class="project-meta">HTML • CSS • JS</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Criado por <span class="highlight">DEVMARTIN</span></p>
+    </footer>
+  </main>
+
+</body>
+  <script>
+document.addEventListener('DOMContentLoaded', function(){
+  const skillFills = document.querySelectorAll('.skill-fill');
+  const projectCards = document.querySelectorAll('.project-card');
+  const container = document.querySelector('.container');
+
+  // animar preenchimento das barras de habilidade e contagem numérica suave
+  skillFills.forEach((el, i) => {
+    const target = Number(el.getAttribute('data-target') || el.dataset.target || 0);
+    const percentEl = el.closest('.skill').querySelector('.skill-percent');
+    const duration = 900; // ms
+    setTimeout(()=>{
+      // anima largura
+      el.style.transition = `width ${duration}ms cubic-bezier(.2,.9,.3,1)`;
+      el.style.width = target + '%';
+
+      // anima contador
+      if (percentEl){
+        let start = null;
+        const from = 0;
+        function step(ts){
+          if (!start) start = ts;
+          const progress = Math.min((ts - start) / duration, 1);
+          const current = Math.floor(from + (target - from) * progress);
+          percentEl.textContent = current + '%';
+          if (progress < 1) requestAnimationFrame(step);
+          else percentEl.textContent = target + '%';
+        }
+        requestAnimationFrame(step);
+      }
+    }, 300 + i * 220);
+  });
+
+  // revelar project cards com stagger
+  projectCards.forEach((p, i) => setTimeout(()=> p.classList.add('show'), 600 + i * 220));
+
+  // entrada suave do container
+  if (container) setTimeout(()=> container.classList.add('loaded'), 120);
+});
+  </script>
+</body>
+</body>
+</html>
